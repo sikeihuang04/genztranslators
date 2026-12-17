@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="/workspace/.grok/og-fonts/fonts.local.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background: #EFEAE1;
+      color: #1C1915;
+    }
+    body {
+      font-family: "Newsreader", "Liberation Serif", serif;
+      position: relative;
+    }
+    .grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    }
+    .plate {
+      position: absolute;
+      inset: 28px 32px;
+      border: 1px solid rgba(31, 77, 69, 0.55);
+    }
+    .tick {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: #1F4D45;
+      border-style: solid;
+    }
+    .tick.tl { top: 22px; left: 26px; border-width: 1px 0 0 1px; }
+    .tick.tr { top: 22px; right: 26px; border-width: 1px 1px 0 0; }
+    .tick.bl { bottom: 22px; left: 26px; border-width: 0 0 1px 1px; }
+    .tick.br { bottom: 22px; right: 26px; border-width: 0 1px 1px 0; }
+    .folio {
+      position: absolute;
+      top: 52px;
+      left: 72px;
+      right: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      color: #1F4D45;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+    }
+    .folio .zh {
+      font-family: "Noto Serif SC", "Newsreader", serif;
+      letter-spacing: 0.42em;
+      font-weight: 500;
+      text-transform: none;
+      font-size: 16px;
+    }
+    .lockup {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      top: 46%;
+      transform: translateY(-50%);
+      text-align: center;
+    }
+    h1 {
+      margin: 0;
+      font-weight: 500;
+      font-size: 214px;
+      line-height: 0.82;
+      letter-spacing: 0.02em;
+    }
+    .rule {
+      width: 88px;
+      height: 1px;
+      margin: 30px auto 22px;
+      background: #1F4D45;
+    }
+    .msg {
+      margin: 0;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: 0.005em;
+      color: #1C1915;
+    }
+    .gloss {
+      margin: 12px 0 0;
+      font-family: "Noto Serif SC", serif;
+      font-style: normal;
+      font-weight: 500;
+      font-size: 20px;
+      line-height: 1.35;
+      letter-spacing: 0.06em;
+      color: #1F4D45;
+    }
+    .sig {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 46px;
+      text-align: center;
+      color: #1F4D45;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="plate" aria-hidden="true"></div>
+  <i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
+  <header class="folio">
+    <span>A printed note</span>
+    <span class="zh">旁注</span>
+  </header>
+  <main class="lockup">
+    <h1>TWIN</h1>
+    <div class="rule"></div>
+    <p class="msg">omg twin icl u lowkey sound like one alr</p>
+    <p class="gloss">天啊，双生。不瞒你，你听起来已经有点像了。</p>
+  </main>
+  <footer class="sig">同频</footer>
+</body>
+</html>

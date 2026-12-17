@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "GenZ Translator",
+      "hasCanvas": false,
+      "bodyTextLen": 566,
+      "bodyTextHash": "78bdfe918e86c0163f05d9c8a4034380db1cafe14ab60e812c2ce2317797355c",
+      "bodyTextPrefix": "中文 / English GenZ Translator 看懂那句连在一起的话。 单词都认识，连起来就看不懂了 · omg tw",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "GenZ Translator",
+      "hasCanvas": false,
+      "bodyTextLen": 566,
+      "bodyTextHash": "78bdfe918e86c0163f05d9c8a4034380db1cafe14ab60e812c2ce2317797355c",
+      "bodyTextPrefix": "中文 / English GenZ Translator 看懂那句连在一起的话。 单词都认识，连起来就看不懂了 · omg tw",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}

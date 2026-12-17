@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+  --font-display: "Newsreader", "Noto Serif SC", "Songti SC", serif;
+  --color-bg: #efeae1;
+  --color-surface: #f7f4ee;
+  --color-ink: #1c1915;
+  --color-muted: #5e584f;
+  --color-faint: #7a746b;
+  --color-line: #e3dcd1;
+  --color-pine: #1f4d45;
+  --color-pine-soft: #e4eeeb;
+  --color-warn: #8c3d32;
+  --color-warn-soft: #f6ebe7;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-3xl: 2.5rem;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-pine-soft);
+    color: var(--color-ink);
+  }
+}
+
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-3xl);
+  box-shadow:
+    0 0 0 1px #1c191514,
+    0 1px 2px #1c19150a;
+}
+
+.rise {
+  animation: 0.4s cubic-bezier(0.22, 1, 0.36, 1) twin-rise;
+}
+
+@keyframes twin-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+}
