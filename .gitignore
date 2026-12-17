@@ -9,3 +9,5 @@ dist/
 .DS_Store
 .node_modules.lock
 .neon
+.vercel
+.env*

@@ -1,5 +1,8 @@
 # App Builder Workspace
 
+> **本项目的真实部署与维护信息：见根目录 `MAINTENANCE.md`（生产环境、部署流程、审核密钥位置、常见维护任务）。本项目已上线 genztranslators.site（Vercel + Neon），不再是沙箱内的原型。**
+> **Real-world deployment & maintenance info: see `MAINTENANCE.md` in the project root (production URLs, deploy workflow, review-key location, common maintenance tasks). This app is live at genztranslators.site on Vercel + Neon — no longer just a sandbox prototype.**
+
 **The single source of truth** for the App Builder sandbox contract. You are
 Grok Build, in an isolated Linux sandbox; read it fully before writing code.
 Prompts are often short and casual — read intent generously and ship a
