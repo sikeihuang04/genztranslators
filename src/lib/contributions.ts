@@ -71,19 +71,24 @@ export const addContribution = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+async function reviewKey(): Promise<string | undefined> {
+  const { env } = await import("@/lib/env.server");
+  // dev-key is a local-development convenience; production builds fail closed
+  // when REVIEW_KEY is unset so the review page can never fall open.
+  return env("REVIEW_KEY") ?? (import.meta.env.DEV ? "dev-key" : undefined);
+}
+
 export const checkReviewKey = createServerFn({ method: "POST" })
   .validator(z.object({ key: z.string().max(200) }))
   .handler(async ({ data }): Promise<boolean> => {
-    const { env, isWorkspacePreview } = await import("@/lib/env.server");
-    const configured = env("REVIEW_KEY") ?? (isWorkspacePreview() ? "dev-key" : undefined);
+    const configured = await reviewKey();
     return Boolean(configured) && data.key === configured;
   });
 
 export const listPending = createServerFn({ method: "POST" })
   .validator(z.object({ key: z.string().max(200) }))
   .handler(async ({ data }): Promise<PendingResult> => {
-    const { env, isWorkspacePreview } = await import("@/lib/env.server");
-    const configured = env("REVIEW_KEY") ?? (isWorkspacePreview() ? "dev-key" : undefined);
+    const configured = await reviewKey();
     if (!configured || data.key !== configured) return { ok: false, entries: [] };
     const { getSql } = await import("@/lib/db");
     const sql = await getSql();
@@ -97,8 +102,7 @@ export const listPending = createServerFn({ method: "POST" })
 export const approveContribution = createServerFn({ method: "POST" })
   .validator(z.object({ key: z.string().max(200), id: z.string().max(64) }))
   .handler(async ({ data }): Promise<boolean> => {
-    const { env, isWorkspacePreview } = await import("@/lib/env.server");
-    const configured = env("REVIEW_KEY") ?? (isWorkspacePreview() ? "dev-key" : undefined);
+    const configured = await reviewKey();
     if (!configured || data.key !== configured) return false;
     const { getSql } = await import("@/lib/db");
     const sql = await getSql();
@@ -109,8 +113,7 @@ export const approveContribution = createServerFn({ method: "POST" })
 export const rejectContribution = createServerFn({ method: "POST" })
   .validator(z.object({ key: z.string().max(200), id: z.string().max(64) }))
   .handler(async ({ data }): Promise<boolean> => {
-    const { env, isWorkspacePreview } = await import("@/lib/env.server");
-    const configured = env("REVIEW_KEY") ?? (isWorkspacePreview() ? "dev-key" : undefined);
+    const configured = await reviewKey();
     if (!configured || data.key !== configured) return false;
     const { getSql } = await import("@/lib/db");
     const sql = await getSql();
